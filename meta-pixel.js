@@ -41,7 +41,17 @@
     observer.observe(offer);
   }
 
+  const adId = new URLSearchParams(window.location.search).get('ad_id');
+  const hasAdId = /^[0-9]{1,30}$/.test(adId ?? '');
+
   document.querySelectorAll('a[data-whatsapp-placement]').forEach((link) => {
+    if (hasAdId) {
+      const destination = new URL(link.href);
+      const message = destination.searchParams.get('text');
+      destination.searchParams.set('text', `${message}\nReferência do anúncio: ${adId}`);
+      link.href = destination.href;
+    }
+
     const trackContact = () => pixel('trackSingle', pixelId, 'Contact', {
       content_name: 'Kit Essencial',
       contact_channel: 'whatsapp',
