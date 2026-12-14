@@ -52,14 +52,18 @@
       link.href = destination.href;
     }
 
-    const trackContact = () => pixel('trackSingle', pixelId, 'Contact', {
+    const trackPurchase = () => pixel('trackSingle', pixelId, 'Purchase', {
+      value: 69.90,
+      currency: 'BRL',
       content_name: 'Kit Essencial',
+      content_type: 'product',
+      content_ids: ['kit-essencial'],
       contact_channel: 'whatsapp',
       button_placement: link.dataset.whatsappPlacement,
     });
-    link.addEventListener('click', trackContact);
+    link.addEventListener('click', trackPurchase);
     link.addEventListener('auxclick', (event) => {
-      if (event.button === 1) trackContact();
+      if (event.button === 1) trackPurchase();
     });
   });
 })();
