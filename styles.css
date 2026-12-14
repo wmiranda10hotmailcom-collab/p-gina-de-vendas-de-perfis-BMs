@@ -114,8 +114,9 @@ details p { max-width: 55ch; padding: 0 17px 18px 0; color: var(--muted); line-h
 .closing-inner h2 { font-size: clamp(32px, 4vw, 49px); }
 .closing-inner p:last-child { margin-top: 11px; color: #dae7d6; }
 .closing-inner .button { flex: none; }
-.footer { display: flex; justify-content: space-between; align-items: center; gap: 17px; padding-block: 30px; color: var(--muted); font-size: 14px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 17px; padding-block: 30px; color: var(--muted); font-size: 14px; }
 .footer .brand { color: var(--ink); }
+.footer-disclaimer { flex-basis: 100%; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-art { animation: reveal 650ms cubic-bezier(.2, .72, .25, 1) both; }
